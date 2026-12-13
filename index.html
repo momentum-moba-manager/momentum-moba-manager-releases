@@ -4,875 +4,173 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Momentum: MOBA Manager</title>
-  <link rel="icon" type="image/png" href="logo.png">
-  <meta name="description" content="Manage a professional League of Legends team. Download the latest Windows build.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    /* Palette mirrors the game's Momentum tokens (theme/momentum/tokens.css):
-       warm charcoal, one action orange, sage cream for the text. */
-    :root {
-      --surface-sunken: #161513;
-      --surface-page: #1E1D1A;
-      --surface-raised: #2A2824;
-      --surface-plate: #33312C;
-      --line: #3E3B36;
-      --line-strong: #56524B;
-      --text-primary: #EEF2E9;
-      --text-secondary: #B4BAAC;
-      --text-tertiary: #8E9387;
-      --action: #FF6A2B;
-      --action-top: #FF7C44;
-      --action-on: #161513;
-      --win: #4FB37E;
-      --side-blue: #5B8DEF;
-      --side-red: #E5534B;
-      --font-stage: "Archivo", "Arial Narrow", sans-serif;
-      --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--surface-sunken);
-      color: var(--text-primary);
-      font: 400 16px/1.6 var(--font-ui);
-      font-feature-settings: "cv11";
-      min-height: 100vh;
-    }
-
-    a { color: var(--action-top); }
-    a:hover { color: var(--text-primary); }
-
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    .label {
-      font: 500 12px/1.4 var(--font-mono);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-    }
-
-    /* ---------- Top bar ---------- */
-
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 20px 0;
-    }
-
-    .wordmark {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font: 800 20px/1 var(--font-stage);
-      font-stretch: 75%;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .wordmark span span { color: var(--action); }
-
-    .wordmark img {
-      width: 40px;
-      height: 40px;
-      flex: none;
-    }
-
-    .top nav {
-      display: flex;
-      gap: 20px;
-    }
-
-    .top nav a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    .top nav a:hover { color: var(--text-primary); }
-
-    /* ---------- Hero ---------- */
-
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      align-items: center;
-      gap: 40px;
-      padding: 56px 0 72px;
-    }
-
-    .stamp {
-      display: inline-block;
-      margin-bottom: 20px;
-      padding: 4px 10px;
-      border: 1px solid var(--action);
-      color: var(--action-top);
-      font: 500 12px/1.4 var(--font-mono);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      margin: 0 0 20px;
-      font: 800 clamp(48px, 9vw, 96px)/0.92 var(--font-stage);
-      font-stretch: 70%;
-      letter-spacing: -0.01em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: var(--action);
-    }
-
-    .tagline {
-      max-width: 520px;
-      margin: 0 0 32px;
-      color: var(--text-secondary);
-      font-size: 18px;
-    }
-
-    .download {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 16px 32px 16px 28px;
-      background: linear-gradient(180deg, var(--action-top), var(--action));
-      color: var(--action-on);
-      font: 700 18px/1 var(--font-ui);
-      text-decoration: none;
-      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
-      transition: filter 120ms ease, transform 120ms ease;
-    }
-
-    .download:hover {
-      color: var(--action-on);
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .download:focus-visible {
-      outline: 2px solid var(--text-primary);
-      outline-offset: 4px;
-    }
-
-    .download svg { width: 22px; height: 22px; flex: none; }
-
-    .meta {
-      margin-top: 16px;
-      color: var(--text-tertiary);
-      font: 400 13px/1.6 var(--font-mono);
-    }
-
-    .meta a { color: var(--text-secondary); }
-
-    .smartscreen {
-      max-width: 520px;
-      margin-top: 20px;
-      padding-left: 14px;
-      border-left: 2px solid var(--line-strong);
-      color: var(--text-tertiary);
-      font-size: 14px;
-    }
-
-    .smartscreen strong { color: var(--text-secondary); font-weight: 600; }
-
-    /* The map: a plain three-lane board, drawn like the game's main menu. */
-    .map {
-      width: 100%;
-      max-width: 400px;
-      justify-self: end;
-      aspect-ratio: 1;
-      transform: perspective(900px) rotateX(28deg) rotateZ(-8deg);
-      filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
-    }
-
-    /* ---------- Sections ---------- */
-
-    section { padding: 56px 0; border-top: 1px solid var(--line); }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    section h2 {
-      margin: 0;
-      font: 800 clamp(28px, 4vw, 40px)/1 var(--font-stage);
-      font-stretch: 75%;
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-    }
-
-    /* What's in the game */
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-    }
-
-    .feature {
-      background: var(--surface-page);
-      padding: 24px 22px 26px;
-    }
-
-    .feature .num {
-      display: block;
-      margin-bottom: 14px;
-      color: var(--action);
-      font: 500 12px/1 var(--font-mono);
-      letter-spacing: 0.12em;
-    }
-
-    .feature h3 {
-      margin: 0 0 8px;
-      font: 700 22px/1.1 var(--font-stage);
-      font-stretch: 80%;
-      text-transform: uppercase;
-    }
-
-    .feature p {
-      margin: 0;
-      color: var(--text-secondary);
-      font-size: 15px;
-    }
-
-    /* Status lists (kept short; synced by /update-release-status) */
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 40px;
-      margin-top: 40px;
-    }
-
-    .status-col h3 {
-      margin: 0 0 14px;
-    }
-
-    .status-col ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .status-col li {
-      position: relative;
-      padding: 10px 0 10px 22px;
-      border-bottom: 1px solid var(--line);
-      color: var(--text-secondary);
-      font-size: 15px;
-    }
-
-    .status-col li::before {
-      content: "";
-      position: absolute;
-      left: 2px;
-      top: 19px;
-      width: 8px;
-      height: 8px;
-    }
-
-    .status-col.can li::before { background: var(--win); }
-    .status-col.cant li::before { border: 1px solid var(--text-tertiary); }
-
-    /* Changelog */
-    .changelog-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .changelog-entry {
-      display: grid;
-      grid-template-columns: 160px minmax(0, 1fr);
-      gap: 24px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .changelog-entry:first-child { padding-top: 0; }
-
-    .changelog-entry h3 {
-      margin: 0;
-      font: 700 26px/1 var(--font-stage);
-      font-stretch: 75%;
-    }
-
-    .changelog-entry h3 time {
-      display: block;
-      margin-top: 8px;
-      color: var(--text-tertiary);
-      font: 400 12px/1.4 var(--font-mono);
-      letter-spacing: 0.06em;
-    }
-
-    .changelog-entry:first-child h3 { color: var(--action); }
-
-    .changelog-entry ul {
-      margin: 0;
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .changelog-entry li {
-      color: var(--text-secondary);
-      font-size: 15px;
-    }
-
-    .changelog-entry li::marker { color: var(--line-strong); }
-
-    /* Only the newest entry shows until the player asks for the rest. */
-    .changelog-list.collapsed .changelog-entry:nth-child(n+2) { display: none; }
-
-    .more {
-      margin-top: 20px;
-      padding: 10px 18px;
-      background: var(--surface-raised);
-      border: 1px solid var(--line-strong);
-      color: var(--text-primary);
-      font: 500 14px/1 var(--font-ui);
-      cursor: pointer;
-    }
-
-    .more:hover { background: var(--surface-plate); }
-    .more:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-
-    /* Help */
-    .help {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--line);
-    }
-
-    .help details { border-bottom: 1px solid var(--line); }
-
-    .help summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 18px 0;
-      cursor: pointer;
-      list-style: none;
-      font-weight: 600;
-      font-size: 17px;
-    }
-
-    .help summary::-webkit-details-marker { display: none; }
-
-    .help summary::after {
-      content: "+";
-      color: var(--action);
-      font: 500 22px/1 var(--font-mono);
-    }
-
-    .help details[open] summary::after { content: "−"; }
-
-    .help summary:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-
-    .help .body {
-      padding: 0 0 22px;
-      max-width: 720px;
-      color: var(--text-secondary);
-      font-size: 15px;
-    }
-
-    .help .body p { margin: 0 0 10px; }
-    .help .body ol, .help .body ul { margin: 0 0 10px; padding-left: 20px; }
-    .help .body li { margin-bottom: 6px; }
-    .help strong { color: var(--text-primary); font-weight: 600; }
-
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.88em;
-      background: var(--surface-raised);
-      padding: 1px 6px;
-      overflow-wrap: anywhere;
-    }
-
-    footer {
-      padding: 40px 0 56px;
-      border-top: 1px solid var(--line);
-      color: var(--text-tertiary);
-      font-size: 13px;
-    }
-
-    footer p { margin: 0 0 12px; max-width: 760px; }
-
-    @media (max-width: 820px) {
-      .hero { grid-template-columns: 1fr; padding: 32px 0 48px; }
-      .map { display: none; }
-      .top nav { display: none; }
-      .changelog-entry { grid-template-columns: 1fr; gap: 12px; }
-      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 560px) {
-      .features { grid-template-columns: 1fr; }
-      .section-head .label { display: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .download { transition: none; }
-    }
-  </style>
+  <meta name="description" content="A management game set in professional League of Legends. Build the roster, call the draft and watch your team play it out.">
+  <link rel="icon" type="image/png" href="assets/brand/momentum-emblem.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-  <div class="wrap">
-    <header class="top">
-      <div class="wordmark"><img src="logo.png" alt=""><span>Momentum<span>:</span> MOBA Manager</span></div>
-      <nav>
-        <a href="#game">The game</a>
-        <a href="#changelog">What's new</a>
-        <a href="#help">Help</a>
-      </nav>
-    </header>
+<body data-page="index.html">
+  <header class="chrome" id="chrome"></header>
 
-    <main>
-      <div class="hero">
-        <div>
-          <span class="stamp">Private alpha · v0.0.15</span>
-          <h1>Your team.<br><em>Your call.</em></h1>
-          <p class="tagline">
-            A management game set in professional League of Legends, in the spirit of Football Manager.
-            Build the roster, call the draft, set the strategy, and watch your team play it out.
-          </p>
-          <a class="download" href="https://github.com/momentum-moba-manager/momentum-moba-manager-releases/releases/latest/download/Momentum-MOBA-Manager-Setup-x64.exe">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"></path>
-              <path d="M7 11l5 5l5 -5"></path>
-              <path d="M12 4l0 12"></path>
-            </svg>
-            Download for Windows
-          </a>
-          <div class="meta">
-            v0.0.15 · 2026-12-12 · Windows 10/11 ·
-            <a href="https://github.com/momentum-moba-manager/momentum-moba-manager-releases/releases">older versions</a>
+  <main>
+    <div class="stage">
+      <div class="mark-fade" aria-hidden="true"><div class="mark"></div></div>
+      <div class="wrap hero">
+        <div class="column">
+          <div class="brand">
+            <img src="assets/brand/momentum-emblem.png" alt="">
+            <div><b>Momentum</b><span>MOBA Manager</span></div>
           </div>
-          <p class="smartscreen">
-            <strong>"Windows protected your PC"?</strong> The installer isn't signed yet: click
-            <strong>More info</strong>, then <strong>Run anyway</strong>. After that, the game updates itself.
-          </p>
+          <h1>Your team.<br>Your call.</h1>
+          <p class="lede">A management game set in professional League of Legends. Build the roster, call the draft, set the strategy and watch your team play it out.</p>
+
+          <div class="club career">
+            <div class="career-head">
+              <span class="panel-title">New career</span>
+              <span>free, Windows 10 and 11</span>
+            </div>
+            <div class="career-row">
+              <svg class="crest" viewBox="0 0 100 100" aria-hidden="true">
+                <path style="fill:var(--club);stroke:var(--color-text-primary);stroke-width:2" d="M50 3 L91 26 V74 L50 97 L9 74 V26 Z"/>
+                <path style="fill:#161513" d="M50 22 L74 36 V64 L50 78 L26 64 V36 Z"/>
+                <path style="fill:var(--club)" d="M50 37 L61 44 V57 L50 64 L39 57 V44 Z"/>
+              </svg>
+              <div><strong>Your club</strong><small>One of 58, across every major league</small></div>
+              <div class="day"><strong>20/12/2026</strong><small>day 1</small></div>
+            </div>
+            <a class="action big chev" href="https://github.com/momentum-moba-manager/momentum-moba-manager-releases/releases/latest/download/Momentum-MOBA-Manager-Setup-x64.exe">Download for Windows</a>
+          </div>
+
+          <div class="colours" role="group" aria-label="Try your club colours">
+            <span>Try your colours</span>
+            <button class="swatch" type="button" style="--c: #8b6bd9" aria-label="Violet"></button>
+            <button class="swatch" type="button" style="--c: #e0334c" aria-label="Red"></button>
+            <button class="swatch" type="button" style="--c: #17b8a6" aria-label="Teal"></button>
+            <button class="swatch" type="button" style="--c: #d9a520" aria-label="Gold"></button>
+            <button class="swatch" type="button" style="--c: #4c86f0" aria-label="Blue"></button>
+          </div>
+
+          <p class="fine"><strong>"Windows protected your PC"?</strong> The installer isn't signed yet: click <strong>More info</strong>, then <strong>Run anyway</strong>. After that, the game updates itself.</p>
         </div>
 
-        <svg class="map" viewBox="0 0 200 200" aria-hidden="true">
-          <rect x="4" y="4" width="192" height="192" fill="#22302A" stroke="#3E3B36" stroke-width="1.5"/>
-          <path d="M4 4 L196 196" stroke="#2D4A4F" stroke-width="16"/>
-          <g fill="none" stroke="#45514C" stroke-width="9" stroke-linecap="square">
-            <path d="M22 178 L22 22 L178 22"/>
-            <path d="M22 178 L178 178 L178 22"/>
-            <path d="M22 178 L178 22"/>
-          </g>
-          <g fill="none" stroke="#1A2420" stroke-width="1">
-            <path d="M22 178 L22 22 L178 22"/>
-            <path d="M22 178 L178 178 L178 22"/>
-          </g>
-          <circle cx="22" cy="178" r="11" fill="#5B8DEF"/>
-          <circle cx="178" cy="22" r="11" fill="#E5534B"/>
-          <circle cx="62" cy="138" r="4" fill="#FF6A2B"/>
-          <circle cx="100" cy="100" r="4" fill="#FF6A2B"/>
-          <circle cx="22" cy="92" r="4" fill="#5B8DEF"/>
-          <circle cx="132" cy="178" r="4" fill="#5B8DEF"/>
-          <circle cx="108" cy="22" r="4" fill="#E5534B"/>
-          <circle cx="178" cy="110" r="4" fill="#E5534B"/>
-        </svg>
+        <figure class="window">
+          <img src="assets/screens/home.webp" alt="The squad overview: club, league table and starting five">
+        </figure>
+      </div>
+    </div>
+
+    <section class="wrap block" aria-labelledby="inside">
+      <div class="block-head">
+        <h2 id="inside">Inside the game</h2>
+        <p>A career is a season lived from the coach's desk: every name on screen opens its own page.</p>
       </div>
 
-      <section id="game">
-        <div class="section-head">
-          <h2>The game</h2>
-          <span class="label">What you do as head coach</span>
+      <div class="screens">
+        <div class="strip" role="tablist" aria-label="Game screens">
+          <button class="tab" role="tab" aria-controls="s-squad"><span data-ico="grid"></span>Squad</button>
+          <button class="tab" role="tab" aria-controls="s-player"><span data-ico="user_list"></span>Player</button>
+          <button class="tab" role="tab" aria-controls="s-draft"><span data-ico="summoner"></span>Draft</button>
+          <button class="tab" role="tab" aria-controls="s-match"><span data-ico="play"></span>Match</button>
+          <button class="tab" role="tab" aria-controls="s-review"><span data-ico="sword"></span>Review</button>
+          <button class="tab" role="tab" aria-controls="s-tournaments"><span data-ico="trophy"></span>Tournaments</button>
+          <button class="tab" role="tab" aria-controls="s-news"><span data-ico="mail"></span>News</button>
+          <span class="folder" aria-hidden="true"></span>
         </div>
+        <figure id="s-squad" role="tabpanel">
+          <img src="assets/screens/squad.webp" alt="Squad roster">
+          <figcaption>Your five on the map of the Rift, their form and what the staff thinks of the next opponent.</figcaption>
+        </figure>
+        <figure id="s-player" role="tabpanel" hidden>
+          <img src="assets/screens/player.webp" alt="A strong player's page">
+          <figcaption>Every player has a card, a form, a champion pool and a career that keeps being written.</figcaption>
+        </figure>
+        <figure id="s-draft" role="tabpanel" hidden>
+          <img src="assets/screens/draft.webp" alt="A draft halfway through">
+          <figcaption>Ban and pick with your staff's notes, against teams that draft around their players.</figcaption>
+        </figure>
+        <figure id="s-match" role="tabpanel" hidden>
+          <img src="assets/screens/match.webp" alt="A live match with the map">
+          <figcaption>Follow the game on the map, where every big moment happens.</figcaption>
+        </figure>
+        <figure id="s-review" role="tabpanel" hidden>
+          <img src="assets/screens/review.webp" alt="Post-game review">
+          <figcaption>After each game, ratings you can understand and the staff's read on why it went that way.</figcaption>
+        </figure>
+        <figure id="s-tournaments" role="tabpanel" hidden>
+          <img src="assets/screens/tournaments.webp" alt="An international tournament overview">
+          <figcaption>Domestic leagues, First Stand, MSI, Worlds and the smaller cups, all on one timeline.</figcaption>
+        </figure>
+        <figure id="s-news" role="tabpanel" hidden>
+          <img src="assets/screens/news.webp" alt="Momentum News in the mailbox">
+          <figcaption>A weekly newspaper reports what happens to the whole scene, not only to you.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-        <div class="features">
-          <div class="feature">
-            <span class="num">01</span>
-            <h3>Draft</h3>
-            <p>Ban and pick against teams that draft around their players, with Fearless series and your staff's advice.</p>
-          </div>
-          <div class="feature">
-            <span class="num">02</span>
-            <h3>Watch it play out</h3>
-            <p>Every lane, gank, objective and teamfight is simulated, and you follow the match live.</p>
-          </div>
-          <div class="feature">
-            <span class="num">03</span>
-            <h3>Build the roster</h3>
-            <p>Sign free agents, negotiate contracts and watch young players grow while veterans fade.</p>
-          </div>
-          <div class="feature">
-            <span class="num">04</span>
-            <h3>Run the club</h3>
-            <p>Wages, sponsors and prize money: keep the accounts healthy or pay for it.</p>
-          </div>
-          <div class="feature">
-            <span class="num">05</span>
-            <h3>A living world</h3>
-            <p>Every major league plays its season around you, all the way to MSI and Worlds.</p>
-          </div>
-          <div class="feature">
-            <span class="num">06</span>
-            <h3>A shifting meta</h3>
-            <p>Patches move champions up and down the tier list, so last split's best picks may not work.</p>
-          </div>
-        </div>
+    <section class="wrap block" aria-labelledby="coach">
+      <div class="block-head">
+        <h2 id="coach">What you decide</h2>
+        <p>The match plays itself. Everything that leads to it is yours.</p>
+      </div>
+      <div class="pair">
+        <ul class="panel rows">
+          <li><div class="row"><span class="disc"><span data-ico="sword"></span></span><span class="text"><strong>The draft</strong><small>Ban and pick against teams that draft around their players, with Fearless series.</small></span></div></li>
+          <li><div class="row"><span class="disc"><span data-ico="play"></span></span><span class="text"><strong>The match plan</strong><small>Set the tactics, then watch it live on the map or send your assistant.</small></span></div></li>
+          <li><div class="row"><span class="disc"><span data-ico="user_list"></span></span><span class="text"><strong>The roster</strong><small>Sign, renew, buy and sell, and watch young players grow while veterans fade.</small></span></div></li>
+        </ul>
+        <ul class="panel rows">
+          <li><div class="row"><span class="disc"><span data-ico="summoner"></span></span><span class="text"><strong>The preparation</strong><small>Champion training, scrims and a Solo Queue ladder to scout.</small></span></div></li>
+          <li><div class="row"><span class="disc"><span data-ico="money"></span></span><span class="text"><strong>The club</strong><small>Wages, sponsors and prize money: keep the accounts healthy or pay for it.</small></span></div></li>
+          <li><div class="row"><span class="disc"><span data-ico="medal"></span></span><span class="text"><strong>The meta</strong><small>Patches move champions around, so last split's best picks may not work.</small></span></div></li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="status-grid">
-          <div class="status-col can">
-            <h3 class="label">Already in the game</h3>
-            <ul>
-              <li>Every Tier 1 region, league, club and player, playing the real 2026 year from each league's three stages to First Stand, MSI and Worlds, plus the Esports World Cup, the smaller cups, invitations to fun tournaments, a weekly newspaper and a mailbox that previews every tournament with draws, second chances and bookmaker odds</li>
-              <li>Interactive draft with Fearless series, counters, champion combos you follow from the draft to the post-game review, flex picks and staff notes</li>
-              <li>Tactics for the team and each player, live matches on a map with commentary or your assistant sent to play them, players whose form rises and falls with awards, headlines, hot and cold streaks and big-match nerves, and who tire in long series, and a post-game review that explains every rating</li>
-              <li>Contracts and early renewals, free agency, buying and selling players under contract, early terminations, sponsors, club finances and a yearly squad report from the board with its goal and where to strengthen</li>
-              <li>Scouting with a solo queue ladder and favourite players to follow, champion training and scrims against other clubs that let your players master new picks, and players who grow, sometimes breaking out to carry games for a while, then retire and are replaced by rare new talent</li>
-              <li>Play in English or Italian, with automatic updates</li>
-            </ul>
-          </div>
-          <div class="status-col cant">
-            <h3 class="label">Not in the game yet</h3>
-            <ul>
-              <li>Injuries and burnout</li>
-              <li>Getting fired and looking for a new coaching job</li>
-              <li>Pressure and trust from the board when results fall short</li>
-              <li>Assistant coaches, analysts and scouts</li>
-              <li>Morale, locker-room dynamics and one-on-one talks with players</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+    <section class="wrap block" aria-labelledby="latest">
+      <div class="block-head">
+        <h2 id="latest">From the blog</h2>
+        <p><a href="blog.html">All articles</a></p>
+      </div>
+      <ul class="panel rows">
+        <li><a class="row" href="blog.html#live-map"><span class="disc"><span data-ico="play"></span></span><span class="text"><strong>A live map, from first blood to the Nexus</strong><small>Waves, towers, monsters and the big moments, where they happen.</small></span><span class="hint">12 Dec 2026</span><span class="arrow"></span></a></li>
+        <li><a class="row" href="blog.html#breakout"><span class="disc"><span data-ico="user_list"></span></span><span class="text"><strong>Breakout: when a youngster takes over</strong><small>Some prospects don't improve slowly. They explode.</small></span><span class="hint">12 Dec 2026</span><span class="arrow"></span></a></li>
+        <li><a class="row" href="blog.html#scrims"><span class="disc"><span data-ico="summoner"></span></span><span class="text"><strong>Quiet weeks are for scrims</strong><small>Practice matches and champion training arrive together.</small></span><span class="hint">4 Dec 2026</span><span class="arrow"></span></a></li>
+      </ul>
+    </section>
 
-      <section id="changelog">
-        <div class="section-head">
-          <h2>What's new</h2>
-          <span class="label">Changelog</span>
+    <section class="wrap block" aria-labelledby="where">
+      <div class="block-head">
+        <h2 id="where">Where it stands</h2>
+        <p>This is an early build, made in the open one version at a time.</p>
+      </div>
+      <div class="pair">
+        <div class="panel status can">
+          <h3 class="panel-title">Already in the game</h3>
+          <ul>
+            <li>The real 2026 year of every Tier 1 league, up to First Stand, MSI and Worlds, plus the smaller cups</li>
+            <li>Interactive draft with Fearless series, counters, champion combos and staff notes</li>
+            <li>Live matches on a map, with tactics, player form and a post-game review</li>
+            <li>Contracts, transfers, sponsors and club finances</li>
+            <li>Scouting, champion training, scrims, and players who grow, retire and are replaced</li>
+            <li>English and Italian, with automatic updates</li>
+          </ul>
         </div>
-        <div class="changelog-list" id="changelog-list">
-<article class="changelog-entry">
-  <h3>v0.0.15 <time>2026-12-12</time></h3>
-  <ul>
-    <li>Players: a promising youngster can have a breakout, carrying games and improving much faster.</li>
-    <li>Matches: follow games on a smooth live map showing big moments and Baron-powered waves.</li>
-    <li>Players: rosters follow the real December transfers, with made-up players filling big gaps.</li>
-    <li>Players: content creators in Solo Queue now play the champions they are known for.</li>
-    <li>Market: search players by contract, salary or season results, with views to match.</li>
-    <li>Career: squad and player screens now show recent results, opponents and past teams.</li>
-    <li>Career: teams level in the standings are now ranked by game score and head-to-head results.</li>
-    <li>Draft: form arrows now show your opponents' day, and your choice and timer stay put.</li>
-    <li>Interface: a new main menu with the game's logo, and crests closer to the real ones.</li>
-    <li>Interface: click anywhere on a row, and Back returns you where you were.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.14 <time>2026-12-04</time></h3>
-  <ul>
-    <li>Players: players master champions by training and playing them, and slowly forget the ones they neglect.</li>
-    <li>Players: a new Training screen sets each player's champion, and the staff reports progress every two weeks.</li>
-    <li>Career: play scrims against other clubs in quiet weeks, booked by your staff or invited by you.</li>
-    <li>Career: the fun cup brackets are now drawn at random.</li>
-    <li>Draft: champions that work well together are stronger side by side, and every screen shows your combos.</li>
-    <li>Matches: teams now defend their Nexus, objective steals get their own moments and playback is slower.</li>
-    <li>Matches: late-game carries like Jinx and Kog'Maw now really grow stronger as the game goes on.</li>
-    <li>Players: player cards get a new look for each level and turn over to show trophies and awards.</li>
-    <li>Players: retired players keep a card from their best years, and reaching a new card level is celebrated.</li>
-    <li>Interface: before a match, the two lineups face off role by role as a tug of war.</li>
-    <li>Interface: new mouse and keyboard shortcuts, like the back button, number keys, Ctrl+F search and Space to continue.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.13 <time>2026-11-24</time></h3>
-  <ul>
-    <li>Market: buy players under contract from other clubs, and sell yours when an offer arrives.</li>
-    <li>Market: every deal waits for your final yes, so you can talk to several clubs and keep the best.</li>
-    <li>Market: players weigh playing time, the project and the club before agreeing to move.</li>
-    <li>Market: renew a contract at any time, and players you let play give you a discount.</li>
-    <li>Market: rival clubs shop for real upgrades, and the weekly news reports their deals.</li>
-    <li>Finances: a club rebuilding with cheap young players no longer sinks into debt.</li>
-    <li>Players: star your favourite players and follow their contract, form and staff notes in Scouting.</li>
-    <li>Players: awards, praise and good or bad runs lift or weigh down a player's form for weeks.</li>
-    <li>Players: generational talents among new young players are truly rare now.</li>
-    <li>Career: the mailbox follows every tournament, with previews, qualifications, draws and bookmaker odds.</li>
-    <li>Interface: right-click a player anywhere to open their profile or manage their contract.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.12 <time>2026-11-18</time></h3>
-  <ul>
-    <li>Matches: a new Tactics screen sets the team's plan, each player's instructions and who to mark.</li>
-    <li>Matches: champions lose health in trades and fights, heal differently and go back to base when hurt.</li>
-    <li>Matches: early champions rule the lane, and late-game champions take over long games.</li>
-    <li>Matches: bot lanes fight early, and a laner playing safe under their tower is protected.</li>
-    <li>Matches: players Flash away from ganks and back off when they see the jungler coming.</li>
-    <li>Matches: each jungler plays to their champion, farms like a pro and steals camps when the rival is away.</li>
-    <li>Matches: telling your jungler to focus a lane sends most of the ganks there.</li>
-    <li>Matches: split pushing is a risk, and only true side-lane duelists win those fights.</li>
-    <li>Matches: towers, Baron and Elder fall as in pro play, and games last as long as pro games.</li>
-    <li>Matches: late fights are bigger and deadlier, and a team behind can hold its base and come back.</li>
-    <li>Matches: a stronger team no longer runs away early, and some days even a league leader is off.</li>
-    <li>Matches: kills, assists, multikills and ratings now look like pro play.</li>
-    <li>Players: every athlete has a form of the day, shown as an arrow, and big matches test their nerves.</li>
-    <li>Players: athletes, rosters and coaches are updated after Worlds 2026.</li>
-    <li>Players: an athlete's stats now count the matches in which they scored the first kill.</li>
-    <li>Draft: each comp shows its physical and magic damage, its tanks and a warning when it leans one way.</li>
-    <li>Career: your club welcomes you, and writes again after every season, with a squad report and first steps.</li>
-    <li>Finances: every sponsor has a new logo, and the offers are easier to compare side by side.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.11 <time>2026-11-01</time></h3>
-  <ul>
-    <li>Matches: on any match day you can send your assistant to play for you.</li>
-    <li>Career: twice a year your club is invited to a fun cup, with off-role players, free agents or national teams.</li>
-    <li>Career: a team's trophy count now matches the one in the title email.</li>
-    <li>Players: athletes now grow from your own team's matches too.</li>
-    <li>Draft: champion counters now match the ones you know from solo queue.</li>
-    <li>Draft: the CPU protects its bot lane better, and Poppy and Teemo work outside their usual role.</li>
-    <li>Interface: Tournaments shows your season as a timeline, and every tournament opens on an overview.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.10 <time>2026-10-29</time></h3>
-  <ul>
-    <li>Matches: games no longer end impossibly early; teams group for Baron and push one lane at a time.</li>
-    <li>Matches: the commentary no longer announces kills or steals that didn't happen.</li>
-    <li>Draft: ban tips show how strong each champion is in the opponent's hands.</li>
-    <li>Draft: the champion search clears itself after each ban or pick.</li>
-    <li>Career: on match day the staff sends a scouting report on your opponent, with the picks to ban.</li>
-    <li>Career: an email announces each new competition stage and your first opponent.</li>
-    <li>Career: MSI, Worlds and every cup now have their own player and team stats.</li>
-    <li>Career: tournaments starting mid-season show up right away, and finished ones are ticked.</li>
-    <li>Career: standings in match emails match Tournaments, and news upsets show the series score.</li>
-    <li>Market: in a new career your club starts with a little more wage budget.</li>
-    <li>Interface: on match day the Continue button shows your opponent's crest.</li>
-    <li>Interface: the Exit button works again, and Space presses the orange button in pop-ups.</li>
-    <li>Interface: right-clicking no longer opens the web browser's menu.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.9 <time>2026-10-27</time></h3>
-  <ul>
-    <li>Career: every league plays its real 2026 year, three stages on the real dates, formats and playoffs.</li>
-    <li>Career: the First Stand arrives in March, and MSI and Worlds play their real 2026 formats.</li>
-    <li>Career: smaller trophies all year: Americas Cup, Esports World Cup and its qualifiers, KeSPA Cup and Demacia Cup.</li>
-    <li>Career: the LEC Versus and CBLOL Cup are single games, and you may play two in one day.</li>
-    <li>Career: no team plays two series on the same day anymore.</li>
-    <li>Career: pick your first team from cards showing each club's logo and strength.</li>
-    <li>Career: every Monday the Momentum News newspaper brings the week's stories to your mail.</li>
-    <li>Draft: champion tooltips show which counters are gone, and a big timer shows whose turn it is.</li>
-    <li>Matches: players tire game after game in a long series, and their rating ring shows it.</li>
-    <li>Matches: after each game the staff explains every player's rating.</li>
-    <li>Matches: multikill banners and the Victory or Defeat screen show up again in the installed game.</li>
-    <li>Players: young real players can still grow, and each new career makes some a little more talented.</li>
-    <li>Players: the Season MVP rewards the best of the spring and summer regular seasons.</li>
-    <li>Players: scouting no longer shows prospects from your previous career.</li>
-    <li>Finances: prize money is shared across the year's stages, and prize and sponsor screens explain each bonus.</li>
-    <li>Interface: coach creation, tactics and the transfer tab match the new look, and the game has a new icon.</li>
-    <li>Interface: play from the keyboard: Space continues, Escape opens the settings, Ctrl+S saves.</li>
-    <li>Interface: choose between a window and full screen in the settings.</li>
-    <li>Interface: coming back to the inbox finds the email you were reading, and newspaper charts no longer cover their numbers.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.8 <time>2026-10-22</time></h3>
-  <ul>
-    <li>Interface: the whole game has a brand new look, every screen and window redone.</li>
-    <li>Main menu: an animated map behind the menus, and one click to resume your career.</li>
-    <li>Draft: each champion shows its value for your player, and Fearless shows who already used it.</li>
-    <li>Matches: big moments like pentakills on screen, respawn timers, and a clear win or loss at the end.</li>
-    <li>Matches: a new post-game review with a Player of the Game card.</li>
-    <li>Players: a new player page with a player card, champion pool and side-by-side comparison.</li>
-    <li>Roster: every player has an overall rating, with staff notes and the next opponent role by role.</li>
-    <li>Inbox: match news like a sports page, letters from players and club accounts, with replies on top.</li>
-    <li>Scouting: the Solo Queue is now a real ranked ladder, with unknown players next to the pros.</li>
-    <li>Finances: laid out like the club's monthly accounts, with renewals right from the wages list.</li>
-    <li>Match day: other teams' results now arrive one by one as the day is played.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.7 <time>2026-10-14</time></h3>
-  <ul>
-    <li>Draft: more champions are playable outside their main role, like Vayne top or Vel'Koz bot.</li>
-    <li>Market: you can end a contract early by paying compensation, and broke clubs do too.</li>
-    <li>Players: a benched player promised a starting spot can ask to leave.</li>
-    <li>Tournaments: new rankings for players and teams, and each league names a Season MVP.</li>
-    <li>Tournaments: Worlds Swiss rounds have their own days, and you play your own Swiss matches.</li>
-    <li>Interface: Tournaments opens on the current split, and match day results appear right away.</li>
-    <li>Matches: objectives cost players time in lane, and some rush or ignore the call.</li>
-    <li>Matches: a fed toplaner no longer wins the game alone, just like in pro play.</li>
-    <li>Matches: teams and players have good and bad days, so favourites can drop a series.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.6 <time>2026-10-11</time></h3>
-  <ul>
-    <li>Matches: every team now has a shotcaller who calls the plays; pick yours in the starting lineup.</li>
-    <li>Matches: gold, farm, kills and assists now add up like in real pro games.</li>
-    <li>Matches: leads grow or fade depending on the champion, and a losing team can claw back.</li>
-    <li>Matches: junglers gank the bot lane first, follow your Lane Focus and can duel each other.</li>
-    <li>Matches: midlaners now join the fights for dragons and Barons.</li>
-    <li>Matches: players make mistakes the enemy can punish, and stars can turn a lost fight around.</li>
-    <li>Matches: rare quadra and pentakills, and stealing a teammate's pentakill is a disgrace.</li>
-    <li>Players: match ratings are stricter and fairer, and supports are rated for vision and protection.</li>
-    <li>Players: each tournament crowns a Player of the Tournament and ranks its best warders.</li>
-    <li>Players: midlaners and toplaners are the bigger playmakers, and new prospects suit their role.</li>
-    <li>Interface: the settings window now scrolls and fits small screens.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.5 <time>2026-10-05</time></h3>
-  <ul>
-    <li>Draft: pick in any order, swap champions between players, enemy roles stay hidden until the end.</li>
-    <li>Draft: more champions work in more roles, and the CPU picks smarter.</li>
-    <li>Draft: your staff now tells you which role is safer to pick last.</li>
-    <li>Matches: poke, engage and disengage teams each have their own way to win.</li>
-    <li>Matches: the red side no longer wins more often.</li>
-    <li>Patch Notes: a new page with the tier list, two-role champions and every champion's rating.</li>
-    <li>Players: free agents nobody signs eventually retire, and Scouting hides retired players.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.4 <time>2026-09-29</time></h3>
-  <ul>
-    <li>Game: updates now install themselves, the game asks at startup.</li>
-    <li>Game: sends a few anonymous usage counts, which you can turn off in the settings.</li>
-    <li>Players: young players' starting attributes are saved, so you can compare them from day one.</li>
-    <li>Interface: sponsor offers are shown side by side.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.3 <time>2026-09-25</time></h3>
-  <ul>
-    <li>Game: now in Italian too, changeable any time in the settings.</li>
-    <li>Game: a new Settings button on the main menu, and each career keeps its own options.</li>
-    <li>Matches: watch at 1x, 2x or 4x, pause with the space bar, or skip to the end.</li>
-    <li>Matches: a new match screen with a live gold chart and both teams' stats.</li>
-    <li>Matches: click any played match to see every game in detail.</li>
-    <li>Matches: games last about half an hour, like real pro games.</li>
-    <li>Draft: your staff helps you during the draft and shows the champions that fit.</li>
-    <li>Draft: CPU teams follow a game plan, play their favourite champions and counter yours.</li>
-    <li>Game: keeps a log to attach to bug reports, and old saves keep working after updates.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.2 <time>2026-09-23</time></h3>
-  <ul>
-    <li>Matches: damage types and tanks now matter in every fight.</li>
-    <li>Draft: champions show a colored ring for their damage type.</li>
-    <li>Draft: how well a player fits a champion counts more fairly.</li>
-    <li>Career: each career has a seed, so the same seed gives the same world.</li>
-    <li>Finances: moved to the Society tab.</li>
-    <li>Interface: settings, the Tactics screen and the game window are tidier, and inbox bugs are fixed.</li>
-  </ul>
-</article>
-<article class="changelog-entry">
-  <h3>v0.0.1 <time>2026-09-21</time></h3>
-  <ul>
-    <li>Career: create a coach, pick a club, draft, play matches and go through whole seasons.</li>
-    <li>Market: free agents, contracts, sponsors and club finances.</li>
-    <li>Game: checks for a newer version at startup.</li>
-  </ul>
-</article>
+        <div class="panel status cant">
+          <h3 class="panel-title">Not in the game yet</h3>
+          <ul>
+            <li>Injuries and burnout</li>
+            <li>Getting fired and looking for a new coaching job</li>
+            <li>Pressure and trust from the board when results fall short</li>
+            <li>Assistant coaches, analysts and scouts</li>
+            <li>Morale, locker-room dynamics and one-on-one talks with players</li>
+          </ul>
         </div>
-        <button class="more" id="changelog-more" type="button" hidden>Show older versions</button>
-      </section>
+      </div>
+    </section>
+  </main>
 
-      <section id="help">
-        <div class="section-head">
-          <h2>Help</h2>
-        </div>
-        <div class="help">
-          <details>
-            <summary>Installing and updating</summary>
-            <div class="body">
-              <ol>
-                <li><strong>Download</strong> with the button above: it always gets the newest version.</li>
-                <li><strong>Run</strong> <code>Momentum-MOBA-Manager-Setup-x64.exe</code>. It installs for your user only, no administrator rights needed.</li>
-                <li><strong>That's it.</strong> When a new version comes out, the game offers to install it at startup.</li>
-              </ol>
-              <p>This is an early build: saves from one version may not load in the next.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Reporting a bug</summary>
-            <div class="body">
-              <ol>
-                <li><strong>Open the game folder:</strong> in a career, click the gear icon, then <strong>Game folder</strong>.</li>
-                <li><strong>Attach the log</strong> from the <code>logs</code> folder: <code>game.log</code> is the last session. If you restarted the game after the bug, attach the newest <code>game_&lt;date&gt;.log</code> instead.</li>
-                <li><strong>Attach your save</strong> from the <code>saves</code> folder, so the bug can be replayed from the same point.</li>
-                <li><strong>Tell what you did</strong> right before it happened, and what you expected.</li>
-              </ol>
-              <p>If the game doesn't start, paste <code>%APPDATA%\com.mmm.moba-manager</code> into the File Explorer address bar to reach the same folder.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Anonymous usage statistics</summary>
-            <div class="body">
-              <p>
-                When it starts, the game sends <a href="https://aptabase.com">Aptabase</a> a few anonymous counts,
-                to know how many people install and play the alpha.
-              </p>
-              <ul>
-                <li><strong>Sent:</strong> that the game was installed or started, its version, your operating system, your system language and the WebView version.</li>
-                <li><strong>Never sent:</strong> your name, an account or an ID that follows you, or anything about your careers, saves and settings.</li>
-                <li><strong>Kept on your PC:</strong> <code>telemetry.json</code> in the game folder, which only remembers what was already counted.</li>
-              </ul>
-              <p>To stop it, turn off <strong>Anonymous usage statistics</strong> in the settings.</p>
-            </div>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <p>
-        Momentum is a free, non-commercial, personal project, shared with a few friends for feedback.
-        It isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone
-        officially involved in producing or managing Riot Games properties. Riot Games and all associated
-        properties are trademarks or registered trademarks of Riot Games, Inc.
-      </p>
-      <p>
-        During the private alpha the game uses the real names of players, coaches, teams, leagues and
-        champions. They belong to their respective owners, and no affiliation or endorsement is implied.
-        Before any public release they will be replaced with fictional ones. Rights holders who want
-        something removed can
-        <a href="https://github.com/momentum-moba-manager/momentum-moba-manager-releases/issues">open an issue</a>.
-      </p>
-    </footer>
-  </div>
-
-  <script>
-    // Collapse the changelog to its newest entry; without JavaScript every entry stays visible.
-    (function () {
-      var list = document.getElementById("changelog-list");
-      var more = document.getElementById("changelog-more");
-      if (!list || !more || list.querySelectorAll(".changelog-entry").length < 2) return;
-      list.classList.add("collapsed");
-      more.hidden = false;
-      more.addEventListener("click", function () {
-        var collapsed = list.classList.toggle("collapsed");
-        more.textContent = collapsed ? "Show older versions" : "Show only the latest";
-      });
-    })();
-  </script>
+  <footer><div class="wrap"></div></footer>
+  <script src="assets/changelog-data.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

@@ -25,7 +25,7 @@
 Momentum is a management sim in the spirit of Football Manager, set in the professional League of Legends scene. You're the coach: pick a club, shape the roster, set the strategy for every series, and watch a full match engine play it out.
 
 - **Real match simulation.** Laning, ganks, sieges, neutral objectives, and team fights play out on a simulated map, calibrated against real pro play.
-- **Draft and tactics.** Ban/pick with Fearless Draft across Bo1, Bo3, and Bo5 series, plus six strategy dimensions per game.
+- **Draft and tactics.** Ban/pick with Fearless Draft across Bo1, Bo3, and Bo5 series, then a plan for the team and for each player.
 - **A living world.** Every Tier 1 league runs its season around you, with international events and athletes who grow, peak, retire, and get replaced by new talent.
 - **The business side.** Contracts, free agency, wages, sponsors, and prize money.
 

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patch notes · Momentum: MOBA Manager</title>
+  <link rel="icon" type="image/png" href="assets/brand/momentum-emblem.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="changelog.html">
+  <header class="chrome" id="chrome"></header>
+
+  <main class="wrap mailbox">
+    <aside class="panel list" aria-label="Versions">
+      <ul class="rows" id="versions"></ul>
+    </aside>
+    <section class="patch" aria-live="polite">
+      <div class="patch-title"><h2 id="version"></h2><span id="date"></span></div>
+      <div class="chips" id="themes" role="group" aria-label="Filter by theme"></div>
+      <div id="changes"></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"></div></footer>
+  <script src="assets/changelog-data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    (function () {
+      var releases = window.CHANGELOG;
+      var list = document.getElementById("versions");
+      var chosen = 0;
+      var theme = "All";
+      var shown = 6;
+
+      function el(tag, text, cls) {
+        var node = document.createElement(tag);
+        if (text) node.textContent = text;
+        if (cls) node.className = cls;
+        return node;
+      }
+      function day(iso) {
+        return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      function versions() {
+        list.textContent = "";
+        releases.slice(0, shown).forEach(function (release, i) {
+          var row = el("button", "", "row");
+          row.type = "button";
+          row.setAttribute("aria-current", String(i === chosen));
+          var text = el("span", "", "text");
+          text.append(el("strong", release.version), el("small", day(release.date)));
+          row.append(text, el("span", release.items.length + " changes", "hint"));
+          row.addEventListener("click", function () { chosen = i; theme = "All"; versions(); notes(); });
+          var li = el("li");
+          li.append(row);
+          list.append(li);
+        });
+        if (shown < releases.length) {
+          var more = el("button", "", "row");
+          more.type = "button";
+          more.append(el("span", "Show older versions", "text"));
+          more.addEventListener("click", function () { shown = releases.length; versions(); });
+          var item = el("li");
+          item.append(more);
+          list.append(item);
+        }
+      }
+
+      function notes() {
+        var release = releases[chosen];
+        document.getElementById("version").textContent = release.version;
+        document.getElementById("date").textContent = "Released " + day(release.date);
+
+        var groups = {};
+        release.items.forEach(function (item) { (groups[item[0]] = groups[item[0]] || []).push(item[1]); });
+
+        var chips = document.getElementById("themes");
+        chips.textContent = "";
+        ["All"].concat(Object.keys(groups)).forEach(function (name) {
+          var chip = el("button", name, "chip");
+          chip.type = "button";
+          chip.setAttribute("aria-pressed", String(name === theme));
+          chip.addEventListener("click", function () { theme = name; notes(); });
+          chips.append(chip);
+        });
+
+        var changes = document.getElementById("changes");
+        changes.textContent = "";
+        Object.keys(groups).forEach(function (name) {
+          if (theme !== "All" && theme !== name) return;
+          var block = el("div", "", "panel theme");
+          var bullets = el("ul");
+          groups[name].forEach(function (line) {
+            bullets.append(el("li", line.charAt(0).toUpperCase() + line.slice(1)));
+          });
+          block.append(el("h3", name, "panel-title"), bullets);
+          changes.append(block);
+        });
+      }
+
+      versions();
+      notes();
+    })();
+  </script>
+</body>
+</html>

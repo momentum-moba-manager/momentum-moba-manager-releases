@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to play · Momentum: MOBA Manager</title>
+  <link rel="icon" type="image/png" href="assets/brand/momentum-emblem.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="how-to-play.html">
+  <header class="chrome" id="chrome"></header>
+
+  <div class="strip" role="tablist" aria-label="Guide" data-hash>
+    <button class="tab" role="tab" aria-controls="first-steps"><span data-ico="book"></span>First steps</button>
+    <button class="tab" role="tab" aria-controls="match-day"><span data-ico="sword"></span>Match day</button>
+    <button class="tab" role="tab" aria-controls="help"><span data-ico="bug"></span>Install and bugs</button>
+    <span class="folder" aria-hidden="true"></span>
+  </div>
+
+  <main class="guide">
+    <section id="first-steps" role="tabpanel">
+      <div class="wrap page-head">
+        <h1>Your first days</h1>
+        <p>You are a head coach. The career starts on 20 December 2026, in the off-season, with the transfer market open.</p>
+      </div>
+      <div class="wrap pair">
+        <ol class="panel rows steps">
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>Create your coach and pick a club</strong><small>A historic contender and a rebuilding side ask very different things of you.</small></span></div></li>
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>Read the welcome letter</strong><small>It sums up the squad and suggests the first things to fix.</small></span></div></li>
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>Sort out the roster</strong><small>Look for players in Recruitment, make offers and renew who you want to keep.</small></span></div></li>
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>Press Continue</strong><small>Time moves a day at a time and stops when something needs your answer.</small></span></div></li>
+        </ol>
+        <div class="panel faq">
+          <details open>
+            <summary>Why has Continue stopped?</summary>
+            <div class="answer">An email is waiting for you, for example sponsor offers or a player asking to leave. Open the mailbox: it is listed first, under the ones to answer.</div>
+          </details>
+          <details>
+            <summary>Do I need to know League of Legends?</summary>
+            <div class="answer">It helps a lot: the game speaks of drafts, lanes and objectives. Staff notes explain what matters when you have to choose.</div>
+          </details>
+          <details>
+            <summary>Can I lose the game?</summary>
+            <div class="answer">There is no game over. Seasons keep coming, players retire and new ones arrive.</div>
+          </details>
+        </div>
+      </div>
+      <div class="wrap"><figure class="shot"><img src="assets/screens/guide-welcome.webp" alt="The welcome letter"><figcaption>The welcome letter from your club.</figcaption></figure></div>
+    </section>
+
+    <section id="match-day" role="tabpanel" hidden>
+      <div class="wrap page-head">
+        <h1>Match day</h1>
+        <p>Four moments, from the draft to the review. You can also hand the whole series to your assistant.</p>
+      </div>
+      <div class="wrap pair">
+        <ol class="panel rows steps">
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>Draft</strong><small>Ban and pick. Swap roles by clicking two champions, and read the staff notes above the pool.</small></span></div></li>
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>Tactics</strong><small>The staff proposes a plan. Keep it, or change the tempo, the objectives to fight for and what each player does, such as where your jungler ganks.</small></span></div></li>
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>The match</strong><small>Follow it live, at the speed you like, or skip to the end.</small></span></div></li>
+          <li><div class="row"><span class="disc"></span><span class="text"><strong>Review</strong><small>Ratings, the reasons behind them and what the staff thinks.</small></span></div></li>
+        </ol>
+        <figure class="shot" style="margin-top:0"><img src="assets/screens/review.webp" alt="Post-game review screen"><figcaption>The review after a game.</figcaption></figure>
+      </div>
+      <div class="wrap"><figure class="shot"><img src="assets/screens/guide-tactics.webp" alt="The tactics screen"><figcaption>Setting the tactics after the draft.</figcaption></figure></div>
+    </section>
+
+    <section id="help" role="tabpanel" hidden>
+      <div class="wrap page-head">
+        <h1>Install and report</h1>
+        <p>Windows 10 or 11. The installer is for your user only and needs no administrator rights.</p>
+      </div>
+      <div class="wrap">
+        <div class="panel faq">
+          <details open>
+            <summary>Installing and updating</summary>
+            <div class="answer">
+              <p>Download the installer with the orange button, then run <code>Momentum-MOBA-Manager-Setup-x64.exe</code>. When a new version comes out, the game offers to install it at startup. <a href="https://github.com/momentum-moba-manager/momentum-moba-manager-releases/releases">Older versions</a> stay available.</p>
+              <p>If Windows says it protected your PC, the installer isn't signed yet: click More info, then Run anyway.</p>
+              <p>This is an early build: saves from one version may not load in the next.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Reporting a bug</summary>
+            <div class="answer">
+              <ol>
+                <li>In a career, click the gear icon, then Game folder.</li>
+                <li>Attach <code>game.log</code> from the <code>logs</code> folder. If you restarted the game after the bug, attach the newest <code>game_&lt;date&gt;.log</code>.</li>
+                <li>Attach your save from the <code>saves</code> folder.</li>
+                <li>Say what you did right before it happened, and what you expected.</li>
+              </ol>
+              <p>If the game doesn't start, paste <code>%APPDATA%\com.mmm.moba-manager</code> into the File Explorer address bar.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Anonymous usage statistics</summary>
+            <div class="answer">
+              <p>When it starts, the game sends <a href="https://aptabase.com">Aptabase</a> a few anonymous counts: that it was installed or started, its version, your operating system, your system language and the WebView version.</p>
+              <p>Never your name, an account, an ID that follows you, or anything about your careers. To stop it, turn off Anonymous usage statistics in the settings.</p>
+              <p><code>telemetry.json</code> in the game folder stays on your PC and only remembers what was already counted.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap"></div></footer>
+  <script src="assets/changelog-data.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

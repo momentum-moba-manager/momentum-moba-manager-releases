@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · Momentum: MOBA Manager</title>
+  <link rel="icon" type="image/png" href="assets/brand/momentum-emblem.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="blog.html">
+  <header class="chrome" id="chrome"></header>
+
+  <main class="wrap mailbox">
+    <aside class="panel list" aria-label="Articles">
+      <div class="chips" role="group" aria-label="Filter articles">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="matches" aria-pressed="false">Matches</button>
+        <button class="chip" type="button" data-filter="players" aria-pressed="false">Players</button>
+        <button class="chip" type="button" data-filter="career" aria-pressed="false">Career</button>
+      </div>
+      <ul class="rows">
+        <li data-cat="matches"><a class="row" href="#live-map"><span class="disc"><span data-ico="play"></span></span><span class="text"><small>12 Dec 2026 · Matches</small><strong>A live map, from first blood to the Nexus</strong></span></a></li>
+        <li data-cat="players"><a class="row" href="#breakout"><span class="disc"><span data-ico="user_list"></span></span><span class="text"><small>12 Dec 2026 · Players</small><strong>Breakout: when a youngster takes over</strong></span></a></li>
+        <li data-cat="career"><a class="row" href="#scrims"><span class="disc"><span data-ico="summoner"></span></span><span class="text"><small>4 Dec 2026 · Career</small><strong>Quiet weeks are for scrims</strong></span></a></li>
+      </ul>
+    </aside>
+
+    <article class="dispatch" id="post-live-map">
+      <p class="wire">Momentum dispatch · Saturday 12 December 2026</p>
+      <div class="mail-head"><h1>A live map, from first blood to the Nexus</h1><span class="stamp">Matches</span></div>
+      <p class="standfirst">Until now you followed a match through numbers and commentary. From version 0.0.15 you can also see where it is happening.</p>
+      <figure class="shot"><img src="assets/screens/blog-map.webp" alt="The live match map"></figure>
+      <div class="columns">
+        <h2>What's on the map</h2>
+        <p>Minion waves move along each lane, towers show their health when they are the next one in line, and the neutral monster pits tell you what is alive and what is about to come back.</p>
+        <p>Every death leaves a small mark in the colour of the team that lost the player, so a bad river skirmish stays visible for a while.</p>
+        <h2>The big moments</h2>
+        <p>First blood, towers, objectives, multikills and outplays appear beside the map, blue on the left and red on the right, each one tied to the place where it happened.</p>
+      </div>
+    </article>
+
+    <article class="dispatch" id="post-breakout" hidden>
+      <p class="wire">Momentum dispatch · Saturday 12 December 2026</p>
+      <div class="mail-head"><h1>Breakout: when a youngster takes over</h1><span class="stamp">Players</span></div>
+      <p class="standfirst">Most prospects improve a little at a time. Now and then one of them stops being a prospect in front of everyone.</p>
+      <figure class="shot"><img src="assets/screens/blog-breakout.webp" alt="A young player in a breakout"></figure>
+      <div class="columns">
+        <h2>How it starts</h2>
+        <p>A young player with room to grow has to earn it: a run of strong series, or a great performance when the team needed one.</p>
+        <p>It happens to few of them, and only once in a career.</p>
+        <h2>How you notice</h2>
+        <p>Their form arrow turns cyan, your staff writes to you, and the rest of the scene reads about it in Momentum News. For a while they play above themselves, and grow faster.</p>
+        <p>How long it lasts, nobody can tell you.</p>
+      </div>
+    </article>
+
+    <article class="dispatch" id="post-scrims" hidden>
+      <p class="wire">Momentum dispatch · Friday 4 December 2026</p>
+      <div class="mail-head"><h1>Quiet weeks are for scrims</h1><span class="stamp">Career</span></div>
+      <p class="standfirst">The weeks without official matches now have a purpose: practise against another club, and prepare the champions you want to play.</p>
+      <figure class="shot"><img src="assets/screens/blog-scrims.webp" alt="A scrim invitation"></figure>
+      <div class="columns">
+        <h2>Booking a scrim</h2>
+        <p>Your staff proposes opponents on Monday, or you invite a club yourself. The answer comes the next day, and it isn't always yes.</p>
+        <h2>Training champions</h2>
+        <p>Players master champions by training and playing them, and slowly forget the ones they neglect. Every two weeks the staff tells you how far each one has got.</p>
+      </div>
+      <figure class="shot"><img src="assets/screens/blog-training.webp" alt="The training screen"></figure>
+    </article>
+  </main>
+
+  <footer><div class="wrap"></div></footer>
+  <script src="assets/changelog-data.js"></script>
+  <script src="assets/site.js"></script>
+  <script>
+    (function () {
+      var articles = Array.prototype.slice.call(document.querySelectorAll(".dispatch"));
+      var links = Array.prototype.slice.call(document.querySelectorAll(".list .row"));
+      function show() {
+        var wanted = articles.filter(function (a) { return a.id === "post-" + location.hash.slice(1); })[0] || articles[0];
+        articles.forEach(function (a) { a.hidden = a !== wanted; });
+        links.forEach(function (l) { l.setAttribute("aria-current", String("post-" + l.getAttribute("href").slice(1) === wanted.id)); });
+      }
+      window.addEventListener("hashchange", function () { show(); window.scrollTo(0, 0); });
+      show();
+
+      var chips = document.querySelectorAll("[data-filter]");
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+          document.querySelectorAll(".list li").forEach(function (li) {
+            li.hidden = chip.dataset.filter !== "all" && li.dataset.cat !== chip.dataset.filter;
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
