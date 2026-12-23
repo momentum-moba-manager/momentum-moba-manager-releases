@@ -1,5 +1,39 @@
 window.CHANGELOG = [
  {
+  "version": "v0.0.16",
+  "date": "2026-12-23",
+  "items": [
+   [
+    "Players",
+    "teams follow the real transfers up to late December, and no two athletes are copies."
+   ],
+   [
+    "Market",
+    "no team plays short-handed anymore, as free agents or academy players fill empty roles."
+   ],
+   [
+    "Draft",
+    "champions fit more roles, and the CPU fears the counters strong this patch."
+   ],
+   [
+    "Draft",
+    "a green shield marks safe picks, and hovering a champion shows every counter."
+   ],
+   [
+    "Draft",
+    "your staff now warns you when the enemy can hard counter your picks."
+   ],
+   [
+    "Matches",
+    "a counter pick now matters most in the first half of the game, and some fade out in long games."
+   ],
+   [
+    "Patch Notes",
+    "counter picks now rise and fall with the meta, and the email names the biggest changes."
+   ]
+  ]
+ },
+ {
   "version": "v0.0.15",
   "date": "2026-12-12",
   "items": [
